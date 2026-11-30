@@ -11,10 +11,6 @@
     [Parameter]
     public string Text { get; set; } = "Skip to main content";
 
-    [Obsolete("This property is deprecated. The skip link does not support additional CSS classes.")]
-    [Parameter]
-    public string? AdditionalCssClasses { get; set; }
-
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
