@@ -4,7 +4,7 @@ Render a GOV.UK Design System styled checkbox form control.
 
 ## Example image
 
-![Checkbox example](Checkbox.png)
+![Checkbox example](InputCheckbox.png)
 
 ## How it works
 
@@ -21,20 +21,12 @@ Must be placed within `GdsCheckboxItem` otherwise it won't render correctly.
 To fully support error handling and accessibility place the `GdsInputCheckbox` component within a `GdsFormGroup`, `GdsFieldsetGroup`, `GdsCheckboxes` and `GdsCheckboxItem`.
 
 Other checkbox components:
-- GdsCheckboxes
-- GdsCheckboxConditional
-- GdsCheckboxDivider
-- [GdsCheckboxHint](Hint.md)
-- GdsCheckboxItem
-- GdsCheckboxLabel
-
-## Notes
-
-This page explains the current version of the component, which is `GdsInputCheckbox`.
-
-`GdsCheckbox` is deprecated in v3.5.0! It will be removed in future versions.
-
-If you still use the `GdsCheckbox` component see [GdsCheckbox](Checkbox.md).
+- [GdsCheckboxes](Checkboxes.md)
+- GdsCheckboxConditional - see [Conditional](Conditional.md)
+- GdsCheckboxDivider - see [Divider](Divider.md)
+- GdsCheckboxHint - see [Hint](Hint.md)
+- GdsCheckboxItem - see [Checkboxes](Checkboxes.md)
+- GdsCheckboxLabel - see [Label](Label.md)
 
 ## Examples
 
