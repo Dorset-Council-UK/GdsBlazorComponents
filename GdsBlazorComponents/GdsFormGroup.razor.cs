@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
-using System.Linq.Expressions;
 
 namespace GdsBlazorComponents;
 
@@ -11,14 +10,6 @@ public partial class GdsFormGroup : IDisposable
 
     [CascadingParameter]
     private FieldContext? CascadedParentFieldContext { get; set; }
-
-    [Parameter]
-    [Obsolete("Deprecated in v3.5.0. Using a form control as a child of GdsFormGroup will be automatically detected. It will be removed in future versions.")]
-    public Expression<Func<object>>? For { get; set; }
-
-    [Obsolete("Deprecated in v3.5.0. Using a form control as a child of GdsFormGroup will be automatically detected. It will be removed in future versions.")]
-    [Parameter]
-    public string? Id { get; set; }
 
     [Parameter]
     public bool Show { get; set; } = true;

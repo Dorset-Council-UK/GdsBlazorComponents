@@ -13,8 +13,6 @@ Render a GOV.UK Design System styled table component.
 - Table supports `Caption`, `CaptionTextSize` and `FirstCellIsHeader`.
 - Cells (`GdsTableTh` and `GdsTableTd`) support `Numeric`.
 
-*Warning:* `CaptionSize` was deprecated in version 3.3.0 use `CaptionTextSize` instead. `CaptionSize` will be removed in a future release.
-
 ## Simple example (using Formatting)
 
 ```razor

@@ -11,11 +11,6 @@ Render a GOV.UK Design System styled fieldset that associates with a form contro
 
 See [GdsCheckboxes](Checkboxes.md) and [GdsRadios](Radios.md) for complete examples of using this component.
 
-## Warning
-`LegendSize` was deprecated in version 3.3.0 `LegendSize` will be removed in a future release.
-
-Use `GdsFieldsetLegend` with the `Size` parameter instead. 
-
 ## Simple example
 
 ```razor

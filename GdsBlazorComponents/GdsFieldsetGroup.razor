@@ -1,7 +1,7 @@
 ﻿<fieldset class="@_class" role="group" aria-describedby="@CascadedFieldContext?.DescribedBy" @attributes="AdditionalAttributes">
     @if (Heading != null)
     {
-        <GdsFieldsetLegend Size="@_legendSize">
+        <GdsFieldsetLegend Size="@LegendTextSize">
             @Heading
         </GdsFieldsetLegend>
     }
@@ -16,9 +16,6 @@
     [CascadingParameter]
     private FieldContext? CascadedFieldContext { get; set; }
 
-    [Parameter]
-    [Obsolete("Deprecated in v3.3.0, use LegendTextSize instead.")]
-    public GdsFieldsetLegendSize? LegendSize { get; set; }
     [Parameter]
     public GdsSize LegendTextSize { get; set; } = GdsSize.Large;
 
@@ -38,24 +35,11 @@
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     private string? _class;
-    private GdsSize _legendSize;
 
     protected override void OnParametersSet()
     {
         _class = new CssClassBuilder("govuk-fieldset")
             .Add(AdditionalCssClasses)
             .Build();
-
-        // convert deprecated LegendSize to LegendTextSize if it has a value
-        _legendSize = LegendSize.HasValue
-            ? LegendSize.Value switch
-            {
-                GdsFieldsetLegendSize.Small => GdsSize.Small,
-                GdsFieldsetLegendSize.Medium => GdsSize.Medium,
-                GdsFieldsetLegendSize.Large => GdsSize.Large,
-                GdsFieldsetLegendSize.ExtraLarge => GdsSize.ExtraLarge,
-                _ => GdsSize.Large,
-            }
-            : LegendTextSize;
     }
 }

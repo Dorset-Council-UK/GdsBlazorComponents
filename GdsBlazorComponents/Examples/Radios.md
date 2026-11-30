@@ -1,6 +1,7 @@
 # Radios
 
-Render GOV.UK Design System styled radio buttons using the options from a list of [GdsOptionItem<T>](GdsOptionItem.md). This component supports any type of value and can be used for single selections.
+Render GOV.UK Design System styled radio buttons.
+This component supports any type of value and can be used for single selections.
 
 ## Example image
 
