@@ -34,7 +34,7 @@ public class SomeModel
     public string? Password { get; set; }
 
     [GdsFieldErrorClass(GdsFieldTypes.Checkbox)]
-    public IReadOnlyCollection<GdsOptionItem<Guid>> MyCheckboxes { get; set; } = [];
+    public bool IsIrish { get; set; }
 
     [GdsFieldErrorClass(GdsFieldTypes.Radio)]
     public bool? IsItMonday { get; set; }
