@@ -1,6 +1,6 @@
 <div id="@_resolvedId" class="@_class" role="@_role" aria-labelledby="@_resolvedTitleId" data-module="govuk-notification-banner" @attributes="AdditionalAttributes">
     <div class="govuk-notification-banner__header">
-        <GdsHeading BaseCssClass="govuk-notification-banner__title" Level="@_headingLevel" id="@_resolvedTitleId">
+        <GdsHeading BaseCssClass="govuk-notification-banner__title" Level="@BannerHeadingLevel" id="@_resolvedTitleId">
             @BannerTitle
         </GdsHeading>
     </div>
@@ -26,20 +26,10 @@
     public required string BannerTitle { get; set; }
 
     [Parameter]
-    [Obsolete("Deprecated, Banner Title cannot have a custom size.")]
-    public BannerSizeOption? BannerTitleSize { get; set; }
-    [Parameter]
     public int BannerHeadingLevel { get; set; } = 2;
 
     [Parameter, EditorRequired]
     public required RenderFragment? ChildContent { get; set; }
-
-    [Obsolete("This enum is deprecated. Banner Title cannot have a custom size.")]
-    public enum BannerSizeOption
-    {
-        small,
-        large
-    }
 
     public enum NotificationTypeOption
     {
@@ -49,7 +39,6 @@
 
     private string? _class;
     private string _role = "";
-    private int _headingLevel;
     private string? _resolvedId;
     private string _defaultId = Guid.NewGuid().ToString("N");
     private string? _resolvedTitleId;
@@ -72,15 +61,5 @@
             NotificationTypeOption.success => "alert",
             _ => "region"
         };
-
-        // support the BannerTitleSize parameter for backward compatibility
-        if (BannerTitleSize is not null)
-        {
-            _headingLevel = BannerTitleSize == BannerSizeOption.small ? 3 : 2;
-        }
-        else
-        {
-            _headingLevel = BannerHeadingLevel;
-        }
     }
 }
