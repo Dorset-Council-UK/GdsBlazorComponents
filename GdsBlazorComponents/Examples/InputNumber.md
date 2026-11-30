@@ -34,7 +34,7 @@ public class ExampleModel
 ## Whole number example
 
 ```razor
-<GdsFormGroup For="() => Model.AccountNumberText" Id="account-number">
+<GdsFormGroup>
     <GdsLabel Text="What is your account number?" />
     <GdsHint>Must be between 6 and 8 digits long</GdsHint>
     <GdsErrorMessage />
@@ -45,7 +45,7 @@ public class ExampleModel
 ## Decimal number example
 
 ```razor
-<GdsFormGroup For="() => Model.WeightText" Id="weight">
+<GdsFormGroup>
     <GdsLabel Text="How much does it weigh?" />
     <GdsHint>Weight, in kilograms</GdsHint>
     <GdsErrorMessage />
