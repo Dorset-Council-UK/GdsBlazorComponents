@@ -18,20 +18,12 @@ Must be placed within `GdsRadioItem` otherwise it won't render correctly.
 To fully support error handling and accessibility place the `GdsInputRadio` component within a `GdsFormGroup`, `GdsFieldsetGroup`, `GdsRadios` and `GdsRadioItem`.
 
 Other radio components:
-- GdsRadios
-- GdsRadioConditional
-- GdsRadioDivider
-- [GdsRadioHint](Hint.md)
-- GdsRadioItem
-- GdsRadioLabel
-
-## Notes
-
-This page explains the current version of the component, which is `GdsInputRadio`.
-
-`GdsRadio` is deprecated in v3.5.0! It will be removed in future versions.
-
-If you still use the `GdsRadio` component see [GdsRadio](Radio.md).
+- [GdsRadios](Radios.md)
+- GdsRadioConditional - see [Conditional](Conditional.md)
+- GdsRadioDivider - see [Divider](Divider.md)
+- GdsRadioHint - see [Hint](Hint.md)
+- GdsRadioItem - see [Radios](Radios.md)
+- GdsRadioLabel - see [Label](Label.md)
 
 ## Examples
 
