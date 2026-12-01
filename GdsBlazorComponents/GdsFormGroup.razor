@@ -1,8 +1,10 @@
 ﻿@if (Show)
 {
-    <div class="@_class" data-module="@DataModule" data-maxlength="@DataMaxLength" @attributes="AdditionalAttributes">
+    <div class="@_class" data-module="@_dataModule" data-maxlength="@_dataMaxLength" @attributes="AdditionalAttributes">
         <CascadingValue Value="@FieldContext">
-            @ChildContent
+            <CascadingValue Value="@_dataMaxLength" Name="DataMaxLength">
+                @ChildContent
+            </CascadingValue>
         </CascadingValue>
     </div>
 }
