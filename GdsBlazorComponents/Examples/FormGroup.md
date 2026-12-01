@@ -10,7 +10,7 @@ Render a GOV.UK Design System styled form group that contains a GDS form control
 
 - Renders `<div class="govuk-form-group">` with any child content you provide.
 - Applies error styling automatically if the associated field is invalid.
-- `Type` optional paramater to specify the type of form group to render. The default is `FormGroupType.Normal`. Other options are:
+- `Type` optional parameter to specify the type of form group to render. The default is `FormGroupType.Normal`. Other options are:
   - `FormGroupType.CharacterCount` to render a form group that contains a GDS [Character Count](https://design-system.service.gov.uk/components/character-count/) form control.
   - `FormGroupType.InputPassword` to render a form group that contains a GDS [Password Input](InputPassword.md) form control.
 - `DataMaxLength` optional parameter to specify the maximum number of characters allowed in a GDS [Character Count](https://design-system.service.gov.uk/components/character-count/) form control. This is only applicable when `Type` is set to `FormGroupType.CharacterCount`. DataMaxLength value is cascaded.
