@@ -21,6 +21,6 @@ Render a GOV.UK Design System styled password form control.
 <GdsFormGroup Type="FormGroupType.InputPassword">
     <GdsLabel Text="Password" />
     <GdsErrorMessage />
-    <GdsInputPassword @bind-Value=Model.NewPassword IsCurrentPassword />
+    <GdsInputPassword @bind-Value=Model.CurrentPassword IsCurrentPassword />
 </GdsFormGroup>
 ```
