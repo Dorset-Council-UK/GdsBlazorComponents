@@ -20,8 +20,11 @@ public partial class GdsFormGroup : IDisposable
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
+    /// <summary>
+    ///   <para>Optionally specify the type of form group to render.</para>
+    /// </summary>
     [Parameter]
-    public string? DataModule { get; set; } = null;
+    public FormGroupType Type { get; set; } = FormGroupType.Normal;
 
     [Parameter]
     public string? DataMaxLength { get; set; } = null;
@@ -41,6 +44,8 @@ public partial class GdsFormGroup : IDisposable
 
     private string? _class;
     private bool _hasError;
+    private string? _dataModule;
+    private string? _dataMaxLength;
 
     protected override void OnInitialized()
     {
@@ -54,11 +59,20 @@ public partial class GdsFormGroup : IDisposable
     protected override void OnParametersSet()
     {
         BuildCssClasses();
+        _dataModule = Type switch
+        {
+            FormGroupType.CharacterCount => "govuk-character-count",
+            FormGroupType.InputPassword => "govuk-password-input",
+            _ => null
+        };
+        _dataMaxLength = Type == FormGroupType.CharacterCount ? DataMaxLength : null;
     }
 
     private void BuildCssClasses()
     {
         _class = new CssClassBuilder(GroupCssClass)
+            .AddIf(Type == FormGroupType.CharacterCount, "govuk-character-count")
+            .AddIf(Type == FormGroupType.InputPassword, "govuk-password-input")
             .AddIf(_hasError, GroupErrorCssClass)
             .Add(AdditionalCssClasses)
             .Build();

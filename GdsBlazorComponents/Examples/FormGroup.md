@@ -10,7 +10,10 @@ Render a GOV.UK Design System styled form group that contains a GDS form control
 
 - Renders `<div class="govuk-form-group">` with any child content you provide.
 - Applies error styling automatically if the associated field is invalid.
-- `DataModule` and `DataAttributes` parameters allow you to create `InputTextArea` to work as a GDS [Character Count](https://design-system.service.gov.uk/components/character-count/).
+- `Type` optional parameter to specify the type of form group to render. The default is `FormGroupType.Normal`. Other options are:
+  - `FormGroupType.CharacterCount` to render a form group that contains a GDS [Character Count](https://design-system.service.gov.uk/components/character-count/) form control.
+  - `FormGroupType.InputPassword` to render a form group that contains a GDS [Password Input](InputPassword.md) form control.
+- `DataMaxLength` optional parameter to specify the maximum number of characters allowed in a GDS [Character Count](https://design-system.service.gov.uk/components/character-count/) form control. This is only applicable when `Type` is set to `FormGroupType.CharacterCount`. DataMaxLength value is cascaded.
 - Supports additional CSS classes via the `AdditionalCssClasses` parameter.
 - It is recommended to use this component to wrap all GDS form controls, hints, error messages, and labels to ensure correct HTML structure and accessibility.
 
@@ -38,7 +41,7 @@ Internally `GdsFormGroup` creates; and cascades; a `FieldContext` to it's childr
 ## Character count example
 
 ```razor
-<GdsFormGroup AdditionalCssClasses="govuk-character-count govuk-!-margin-top-4" DataModule="govuk-character-count" DataMaxLength="100">
+<GdsFormGroup Type="FormGroupType.CharacterCount" DataMaxLength="100">
     <GdsHeading Level="2" BaseCssClass="govuk-label-wrapper">
         <GdsLabel Text="Can you provide more details?" Size="GdsSize.Medium" />
     </GdsHeading>
@@ -46,6 +49,15 @@ Internally `GdsFormGroup` creates; and cascades; a `FieldContext` to it's childr
     <GdsErrorMessage />
     <InputTextArea id="@nameof(Model.OtherAction)" @bind-Value="Model.OtherAction" class="govuk-textarea govuk-js-character-count" rows="5" />
     <div id="@($"{nameof(Model.OtherAction)}-info")" class="govuk-hint govuk-character-count__message">You can enter up to 100 characters</div>
+</GdsFormGroup>
+```
+
+## Password input example
+```razor
+<GdsFormGroup Type="FormGroupType.InputPassword">
+    <GdsLabel Text="Password" />
+    <GdsErrorMessage />
+    <GdsInputPassword @bind-Value="Model.CurrentPassword" IsCurrentPassword />
 </GdsFormGroup>
 ```
 
