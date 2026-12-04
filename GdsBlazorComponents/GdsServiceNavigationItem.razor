@@ -1,6 +1,6 @@
 @inherits GdsLinkBase
 
-@if (IsCurrent)
+@if (_isActive)
 {
     <li class="govuk-service-navigation__item govuk-service-navigation__item--active">
         <a href="@Href" class="@_class" aria-current="true" @onclick="HandleClick" @onclick:preventDefault="PreventDefault" @attributes="AdditionalAttributes">
