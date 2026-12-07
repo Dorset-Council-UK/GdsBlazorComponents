@@ -1,11 +1,8 @@
-@inherits GdsLinkBase
+@using Microsoft.AspNetCore.Components.Routing
+@inherits NavLink
 
 <span class="govuk-service-navigation__service-name">
-    <a href="@Href" class="@_class" @onclick="HandleClick" @onclick:preventDefault="PreventDefault" @attributes="AdditionalAttributes">
+    <a href="@_href" @attributes="AdditionalAttributes" class="@_linkCssClass">
         @ChildContent
     </a>
 </span>
-
-@code {
-    protected override string BaseCssClass => "govuk-service-navigation__link";
-}
