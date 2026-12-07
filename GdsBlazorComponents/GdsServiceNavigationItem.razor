@@ -1,18 +1,34 @@
-@inherits GdsLinkBase
+@using Microsoft.AspNetCore.Components.Routing
+@inherits NavLink
 
+<li class="@_itemCssClass">
+    <a href="@_href" aria-current="@_ariaCurrent" @attributes="@_linkAttributes" class="govuk-service-navigation__link">
+        @if (_isActive)
+        {
+            <strong class="govuk-service-navigation__active-fallback">@ChildContent</strong>
+        }
+        else
+        {
+            @ChildContent
+        }
+    </a>
+</li>
+
+@*
 @if (_isActive)
 {
-    <li class="govuk-service-navigation__item govuk-service-navigation__item--active">
-        <a href="@Href" class="@_class" aria-current="true" @onclick="HandleClick" @onclick:preventDefault="PreventDefault" @attributes="AdditionalAttributes">
+    <li class="@_itemCssClass">
+        <a href="@Href" class="@CssClass" aria-current="true" @attributes="AdditionalAttributes">
             <strong class="govuk-service-navigation__active-fallback">@ChildContent</strong>
         </a>
     </li>
 }
 else
 {
-    <li class="govuk-service-navigation__item">
-        <a href="@Href" class="@_class" @onclick="HandleClick" @onclick:preventDefault="PreventDefault" @attributes="AdditionalAttributes">
+    <li class="@_itemCssClass">
+        <a href="@Href" class="@CssClass" @attributes="AdditionalAttributes">
             @ChildContent
         </a>
     </li>
 }
+*@

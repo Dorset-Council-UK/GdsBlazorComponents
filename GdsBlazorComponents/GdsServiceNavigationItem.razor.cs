@@ -1,50 +1,41 @@
-﻿using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Routing;
+﻿using System.Globalization;
 
 namespace GdsBlazorComponents;
 
-public partial class GdsServiceNavigationItem : IDisposable
+public partial class GdsServiceNavigationItem
 {
-    protected override string BaseCssClass => "govuk-service-navigation__link";
-
-    [Inject]
-    private NavigationManager NavigationManager { get; set; } = default!;
+    private const string DefaultActiveClass = "govuk-service-navigation__item--active";
 
     private bool _isActive;
+    private string? _ariaCurrent;
+    private string? _href;
+    private string? _itemCssClass;
+    private IReadOnlyDictionary<string, object>? _linkAttributes;
 
     protected override void OnInitialized()
     {
+        ActiveClass = DefaultActiveClass;
         base.OnInitialized();
-        UpdateActiveState();
     }
 
-    protected override void OnAfterRender(bool firstRender)
+    protected override void OnParametersSet()
     {
-        base.OnAfterRender(firstRender);
+        base.OnParametersSet();
 
-        if (firstRender)
+        _isActive = CssClass?.Contains(DefaultActiveClass) ?? false;
+        _ariaCurrent = _isActive ? "true" : null;
+
+        if (AdditionalAttributes != null && AdditionalAttributes.TryGetValue("href", out var obj))
         {
-            NavigationManager.LocationChanged += OnLocationChanged;
+            _href = Convert.ToString(obj, CultureInfo.InvariantCulture);
         }
-    }
 
-    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
-    {
-        _ = InvokeAsync(() =>
-        {
-            UpdateActiveState();
-            StateHasChanged();
-        });
-    }
+        _itemCssClass = new CssClassBuilder("govuk-service-navigation__item")
+            .Add(CssClass)
+            .Build();
 
-    private void UpdateActiveState()
-    {
-        _isActive = NavigationManager.Uri.Equals(NavigationManager.ToAbsoluteUri(Href).ToString(), StringComparison.OrdinalIgnoreCase);
-    }
-
-    public void Dispose()
-    {
-        NavigationManager.LocationChanged -= OnLocationChanged;
-        GC.SuppressFinalize(this);
+        _linkAttributes = AdditionalAttributes?
+            .Where(attribute => !string.Equals(attribute.Key, "class", StringComparison.OrdinalIgnoreCase))
+            .ToDictionary(attribute => attribute.Key, attribute => attribute.Value);
     }
 }
