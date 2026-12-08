@@ -4,8 +4,11 @@ namespace GdsBlazorComponents;
 
 public partial class GdsServiceNavigationServiceName
 {
+    private string? LinkCssClass => new CssClassBuilder("govuk-service-navigation__link")
+        .Add(CssClass)
+        .Build();
+
     private string? _href;
-    private string? _linkCssClass;
 
     protected override void OnInitialized()
     {
@@ -21,9 +24,5 @@ public partial class GdsServiceNavigationServiceName
         {
             _href = Convert.ToString(obj, CultureInfo.InvariantCulture);
         }
-
-        _linkCssClass = new CssClassBuilder("govuk-service-navigation__link")
-            .Add(CssClass)
-            .Build();
     }
 }
