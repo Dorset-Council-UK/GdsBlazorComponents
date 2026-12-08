@@ -1,9 +1,9 @@
 @using Microsoft.AspNetCore.Components.Routing
 @inherits NavLink
 
-<li class="@_itemCssClass">
-    <a href="@_href" aria-current="@_ariaCurrent" @attributes="@_linkAttributes" class="govuk-service-navigation__link">
-        @if (_isActive)
+<li class="@ItemCssClass">
+    <a href="@_href" aria-current="@AriaCurrent" @attributes="@AdditionalAttributes" class="@_linkCssClass">
+        @if (IsActive)
         {
             <strong class="govuk-service-navigation__active-fallback">@ChildContent</strong>
         }
@@ -13,22 +13,3 @@
         }
     </a>
 </li>
-
-@*
-@if (_isActive)
-{
-    <li class="@_itemCssClass">
-        <a href="@Href" class="@CssClass" aria-current="true" @attributes="AdditionalAttributes">
-            <strong class="govuk-service-navigation__active-fallback">@ChildContent</strong>
-        </a>
-    </li>
-}
-else
-{
-    <li class="@_itemCssClass">
-        <a href="@Href" class="@CssClass" @attributes="AdditionalAttributes">
-            @ChildContent
-        </a>
-    </li>
-}
-*@
