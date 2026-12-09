@@ -25,11 +25,15 @@ public partial class GdsServiceNavigation
     [Parameter]
     public string? ServiceNameLink { get; set; }
 
+    [Parameter]
+    public bool Inverse { get; set; }
+
     private string? _class;
 
     protected override void OnParametersSet()
     {
         _class = new CssClassBuilder("govuk-service-navigation")
+            .AddIf(Inverse, "govuk-service-navigation--inverse")
             .Add(AdditionalCssClasses)
             .Build();
     }

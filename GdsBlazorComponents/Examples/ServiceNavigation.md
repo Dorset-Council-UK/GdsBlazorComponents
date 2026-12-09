@@ -13,6 +13,7 @@ Render GOV.UK Design System styled service navigation component
 - optional `Description` parameter for `aria-label` attribute used for accessibility
 - optional `ServiceName` parameter for a service name
 - optional `ServiceNameLink` parameter for a service name link
+- optional `Inverse` parameter for inverse styling
 
 ### Navigation items
 - `GdsServiceNavigationItems` renders all service navigation items styled according to the GOV.UK Design System
