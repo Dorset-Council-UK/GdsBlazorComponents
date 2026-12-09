@@ -1,6 +1,13 @@
+@using Microsoft.AspNetCore.Components.Routing
 <section aria-label="@Description" class="@_class" data-module="govuk-service-navigation" @attributes="AdditionalAttributes">
     <GdsContainer>
         <div class="govuk-service-navigation__container">
+            @if (!string.IsNullOrWhiteSpace(ServiceName))
+            {
+                <span class="govuk-service-navigation__service-name">
+                    <NavLink href="@ServiceNameLink" class="govuk-service-navigation__link" Match="NavLinkMatch.All">@ServiceName</NavLink>
+                </span>
+            }
             @ChildContent
         </div>
     </GdsContainer>

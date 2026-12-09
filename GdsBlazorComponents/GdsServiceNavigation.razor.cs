@@ -19,6 +19,12 @@ public partial class GdsServiceNavigation
     [Parameter]
     public string? Description { get; set; }
 
+    [Parameter]
+    public string? ServiceName { get; set; }
+
+    [Parameter]
+    public string? ServiceNameLink { get; set; }
+
     private string? _class;
 
     protected override void OnParametersSet()
