@@ -8,9 +8,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack --mode production --config webpack.prod.js",
-    "build:dev": "webpack --mode development --config webpack.dev.js",
-    "watch": "webpack --config webpack.dev.js --watch",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && webpack --mode production --config webpack.prod.js",
+    "build:dev": "npm run typecheck && webpack --mode development --config webpack.dev.js",
+    "watch": "concurrently -k \"npm run typecheck -- --watch\" \"webpack --config webpack.dev.js --watch\"",
     "audit": "npm audit",
     "audit:fix": "npm audit fix",
     "outdated": "npm outdated"
@@ -21,12 +22,13 @@
   "devDependencies": {
     "@types/govuk-frontend": "5.12.0",
     "@types/node": "26.6.5",
+    "concurrently": "9.2.1",
     "css-loader": "7.1.5",
+    "esbuild-loader": "4.5.0",
     "mini-css-extract-plugin": "2.10.2",
     "sass": "1.105.1",
     "sass-loader": "17.0.1",
-    "ts-loader": "9.6.2",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "webpack": "5.111.1",
     "webpack-cli": "7.2.3",
     "webpack-merge": "6.0.1"
