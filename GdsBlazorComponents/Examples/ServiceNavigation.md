@@ -8,6 +8,8 @@ Render GOV.UK Design System styled service navigation component
 
 ![Service navigation with service name example](ServiceNavigationWithName.png)
 
+![Service navigation with inverse styling example](ServiceNavigationInverse.png)
+
 ## How it works
 - `GdsServiceNavigation` renders service navigation styled according to the GOV.UK Design System
 - optional `Description` parameter for `aria-label` attribute used for accessibility
