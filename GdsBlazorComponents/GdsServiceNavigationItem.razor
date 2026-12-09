@@ -1,0 +1,15 @@
+@using Microsoft.AspNetCore.Components.Routing
+@inherits NavLink
+
+<li class="@ItemCssClass">
+    <a href="@_href" aria-current="@AriaCurrent" @attributes="@AdditionalAttributes" class="@_linkCssClass">
+        @if (IsActive)
+        {
+            <strong class="govuk-service-navigation__active-fallback">@ChildContent</strong>
+        }
+        else
+        {
+            @ChildContent
+        }
+    </a>
+</li>
