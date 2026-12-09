@@ -22,6 +22,9 @@ public partial class GdsServiceNavigationItems
     [Parameter]
     public string? Description { get; set; }
 
+    [Parameter]
+    public string MenuText { get; set; } = "Menu";
+
     private string? _class;
 
     protected override void OnParametersSet()
