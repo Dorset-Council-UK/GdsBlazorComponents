@@ -25,7 +25,11 @@ module.exports = {
         rules: [
             {
                 test: /\.([cm]?ts|tsx)$/,
-                loader: 'ts-loader',
+                loader: 'esbuild-loader',
+                options: {
+                    loader: 'ts',
+                    target: 'es2022'
+                },
                 exclude: /node_modules/,
             },
             {

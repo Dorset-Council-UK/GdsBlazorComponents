@@ -1,16 +1,15 @@
 {
   "compilerOptions": {
-    "noImplicitAny": true,
-    "noEmitOnError": true,
-    "removeComments": true,
-    "sourceMap": true,
     "target": "es2022",
-    "module": "esnext",
+    "module": "preserve",
     "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
     "noUnusedLocals": true,
     "skipLibCheck": true,
-    "strict": true
+    "forceConsistentCasingInFileNames": true
   },
   "exclude": [
     "node_modules",
