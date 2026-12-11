@@ -4,18 +4,42 @@ Render a single GOV.UK Design System styled skip link to help keyboard-only user
 
 ## How it works
 
-- Renders a `<a class="govuk-skip-link">` element that allows keyboard and screen reader users to quickly skip to the main content of the page.
-- The `Href` parameter sets the target element's ID (e.g., `#main-content`) that the skip link will jump to.
+- Renders a link that allows keyboard and screen reader users to quickly skip to the main content of the page.
+- Optional `OnClick` parameter allows you to handle the click event in Blazor, for example to set focus on the target element.
+- Optional `Href` parameter allows you to specify the target element to skip to, for example `#main-content`.
+- `data-module="govuk-skip-link"` attribute is added to the link when `OnClick` is not provided, to allow the GOV.UK Frontend JavaScript to handle the focus on the target element.
 - Should be placed at the very top of the page, before the main content. Often in your Blazor layout file.
 
-## Example
+## Example using OnClick
+```razor
+<body class="govuk-template__body">
+  <GdsSkipLink OnClick="@FocusMainContent" />
 
-```html
+  <GdsContainer>
+    <GdsMainWrapper @ref="_mainContentRef">
+      @Body
+    </GdsMainWrapper>
+  </GdsContainer>
+</body>
+
+@code {
+    private ElementReference _mainContentRef;
+
+    private async Task FocusMainContent(MouseEventArgs e)
+    {
+        await _mainContentRef.FocusAsync();
+    }
+}
+```
+
+## Example using Href
+
+```razor
 <body class="govuk-template__body">
   <GdsSkipLink Href="#main-content" />
 
   <GdsContainer>
-    <GdsMainWrapper id="main-content" AdditionalCssClasses="govuk-body">
+    <GdsMainWrapper id="main-content">
       @Body
     </GdsMainWrapper>
   </GdsContainer>
