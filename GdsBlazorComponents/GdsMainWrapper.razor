@@ -1,4 +1,4 @@
-<main class="@_class" @attributes="AdditionalAttributes" role="main">
+<main @ref="_elementRef" class="@_class" @attributes="AdditionalAttributes" role="main">
     @ChildContent
 </main>
 
@@ -15,7 +15,10 @@
     [Parameter]
     public bool AutoSpacing { get; set; }
 
+    public ElementReference Element => _elementRef;
+
     private string? _class;
+    private ElementReference _elementRef;
 
     protected override void OnParametersSet()
     {
