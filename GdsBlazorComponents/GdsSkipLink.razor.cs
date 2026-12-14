@@ -30,6 +30,11 @@ public partial class GdsSkipLink : IDisposable
         // Use the focus from the GOV.UK Frontend JS or use Blazor focus handling if an OnClick handler is provided.
         bool useGovUkFocus = !OnClick.HasDelegate;
         _dataModule = useGovUkFocus ? "govuk-skip-link" : null;
+
+        if (Href is null && !OnClick.HasDelegate)
+        {
+            Href = new Uri(NavigationManager.Uri).PathAndQuery + "#main-content";
+        }
     }
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
