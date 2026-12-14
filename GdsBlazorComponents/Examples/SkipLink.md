@@ -15,9 +15,9 @@ Render a single GOV.UK Design System styled skip link to help keyboard-only user
 ```razor
 <GdsSkipLink Href="#main-content" />
 <GdsContainer>
-    <main class="govuk-main-wrapper" role="main" id="main-content">
+    <GdsMainWrapper id="main-content">
         Content here
-    </main>
+    </GdsMainWrapper>
 </GdsContainer>
 ```
 
