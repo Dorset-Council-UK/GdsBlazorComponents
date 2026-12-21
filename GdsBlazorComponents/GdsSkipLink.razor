@@ -1,27 +1,8 @@
-﻿@using Microsoft.AspNetCore.Components.Routing
-@implements IDisposable
-@inject NavigationManager navigationManager
-
-<GdsLink Href="@ResolvedHref" class="govuk-skip-link" data-module="govuk-skip-link" @attributes="AdditionalAttributes">@Text</GdsLink>
-
-@code {
-    [Parameter]
-    public string? Href { get; set; }
-
-    [Parameter]
-    public string Text { get; set; } = "Skip to main content";
-
-    [Parameter(CaptureUnmatchedValues = true)]
-    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
-
-    private string ResolvedHref => Href ?? $"{new Uri(navigationManager.Uri).PathAndQuery}#main-content";
-
-    protected override void OnInitialized()
-        => navigationManager.LocationChanged += OnLocationChanged;
-
-    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
-        => navigationManager.LocationChanged -= OnLocationChanged;
-}
+﻿<GdsLink class="govuk-skip-link"
+         data-module="@_dataModule"
+         @attributes="AdditionalAttributes"
+         Href="@Href"
+         OnClick="OnClick"
+         PreventDefault="@OnClick.HasDelegate">
+         @Text
+</GdsLink>
