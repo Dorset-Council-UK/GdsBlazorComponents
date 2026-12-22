@@ -97,7 +97,6 @@ public partial class GdsInputNumber<TNumberValue> : IDisposable
 	/// </summary>
 	private FieldIdentifier? registeredField;
 
-
 	/// <summary>
 	/// Applies the supplied component parameters and configures numeric-only mode when required.
 	/// </summary>
@@ -263,8 +262,14 @@ public partial class GdsInputNumber<TNumberValue> : IDisposable
 			EditContext?.NotifyValidationStateChanged();
 	}
 
-
-
+	/// <summary>
+	/// Represents a method that attempts to parse a string into a numeric value.
+	/// </summary>
+	/// <param name="value">The string value to parse.</param>
+	/// <param name="result">The parsed numeric value, or the default value if parsing fails.</param>
+	/// <returns>
+	/// <see langword="true"/> if parsing succeeds; otherwise, <see langword="false"/>.
+	/// </returns>
 	private delegate bool NumberParser(string? value, out TNumberValue? result);
 
 	/// <summary>
