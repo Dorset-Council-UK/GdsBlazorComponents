@@ -3,15 +3,28 @@
 
 @if (Show)
 {
-    <input id="@_resolvedId"
-        name="@NameAttributeValue"
-        @attributes="AdditionalAttributes"
-        class="@_class"
-        inputmode="@_inputmode"
-        spellcheck="false"
-        aria-describedby="@CascadedFieldContext?.DescribedBy"
-        @bind-Value:get="CurrentValueAsString"
-        @bind-Value:set="OnValueSet"
-        @bind-Value:event="onchange"
-    />
+    if (numericOnly)
+    {
+        <InputNumber TValue="TNumberValue"
+                     Value="@NumberValue"
+                     ValueChanged="@NumberValueChanged"
+                     ValueExpression="@NumberValueExpression"
+                     DisplayName="@DisplayName"
+                     AdditionalAttributes="@NumericAttributes()" />
+    }
+    else
+    {
+        <input id="@resolvedId"
+               name="@NameAttributeValue"
+               @attributes="AdditionalAttributes"
+               class="@InputClass(CssClass)"
+               inputmode="@inputMode"
+               spellcheck="false"
+               aria-describedby="@CascadedFieldContext?.DescribedBy"
+               @bind-value:get="CurrentValueAsString"
+               @bind-value:set="OnValueSet"
+               @bind-value:event="onchange" />
+    }
 }
+
+      
