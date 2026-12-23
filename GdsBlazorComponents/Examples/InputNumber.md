@@ -12,13 +12,13 @@ The GOV.UK Design System defines two types: "Asking for whole numbers" and "Aski
 
 ## How it works
 
-- Renders a ```<input class="govuk-input" type="text">``` form control for numbers.
+- Renders a `<input class="govuk-input" type="text">` form control for numbers.
 - The `id` attribute can be set with the `Id` property. If omitted, it falls back to a cascaded id provided by `GdsFormGroup`.
 - Supports `short`, `int`, `long`, `float`, `dobule`, `decimal` and their nullable equivalents.
-- Razor infers the `TNumberValue` from the model prperty bound to `NumberValue`, includin when that property is nullable.
+- Razor infers the `TNumberValue` from the model prperty bound to `NumberValue`, including when that property is nullable.
 - Bind only `NumberValue` for numeric model properties. The input uses that property for validation. Invalid text remains visable for correction, and clearing a nullable field sets it to `null`.
 - Bind only `Value` for identifiers where leading zeros matter. Specify the `TNumberValue` to select the input mode.
-- With both bindings, `Value` controls the displayed text and validation field. A valid number uodates `NumberValue` before `Value` changes. Invalid text stays visiable and adds a validation error.
+- With both bindings, `Value` controls the displayed text and validation field. A valid number updates `NumberValue` before `Value` changes. Invalid text stays visiable and adds a validation error.
 - The component automatically sets the `spellcheck` attribute to `false`.
 - In all other ways it behaves just like Blazor's built-in `InputText` and `InputNumber` components.
 - It is recommended to use this component within a [GdsFormGroup](FormGroup.md).
