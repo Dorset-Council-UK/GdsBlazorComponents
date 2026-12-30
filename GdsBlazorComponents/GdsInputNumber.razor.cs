@@ -196,6 +196,7 @@ public partial class GdsInputNumber<TNumberValue> : IDisposable
 
 		attributes.TryAdd("id", resolvedId!);
 		attributes.TryAdd("step", null!);
+		attributes.TryAdd("name", NameAttributeValue);
 
 		attributes["type"] = "text";
 		attributes["class"] = InputClass(attributes.GetValueOrDefault("class")?.ToString())!;
