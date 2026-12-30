@@ -53,8 +53,8 @@ public class ExampleModel
     <GdsHint>Weight, in kilograms</GdsHint>
     <GdsErrorMessage />
     <div class="govuk-input__wrapper">
-        <GdsInputNumber @bind-NumberValue=Model.WeightText class="govuk-input govuk-input--width-5" />
-        <div class="govuk-input__suffix" aria-hidden="true">kg</div>
+         <GdsInputNumber @bind-NumberValue=Model.Weight class="govuk-input govuk-input--width-5" />
+         <div class="govuk-input__suffix" aria-hidden="true">kg</div>
     </div>
 </GdsFormGroup>
 ```

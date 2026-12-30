@@ -244,9 +244,6 @@ public partial class GdsInputNumber<TNumberValue> : IDisposable
 				{
 					NumberValue = number;
 					await NumberValueChanged.InvokeAsync(NumberValue!);
-
-					if (EditContext is not null && registeredField is { } field)
-						EditContext.NotifyFieldChanged(field);
 				}
 			}
 			else if (EditContext is not null && registeredField is { } field)
@@ -344,7 +341,11 @@ public partial class GdsInputNumber<TNumberValue> : IDisposable
 	/// </remarks>
 	public void Dispose()
 	{
-		parsingMessages?.Clear();
+		if (parsingMessages is not null)
+		{
+			parsingMessages.Clear();
+			EditContext?.NotifyValidationStateChanged();
+		}
 
 		if (registeredField is { } field)
 			CascadedFieldContext?.UnregisterField(field);
