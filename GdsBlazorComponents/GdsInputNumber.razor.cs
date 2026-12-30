@@ -248,7 +248,7 @@ public partial class GdsInputNumber<TNumberValue> : IDisposable
 			}
 			else if (EditContext is not null && registeredField is { } field)
 			{
-				parsingMessages = new ValidationMessageStore(EditContext);
+				parsingMessages ??= new ValidationMessageStore(EditContext);
 				parsingMessages.Add(field, $"The {DisplayName ?? field.FieldName} field must be a number.");
 			}
 		}
